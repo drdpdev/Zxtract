@@ -19,7 +19,7 @@ worker/           # Cloudflare Worker launcher and static script delivery
 - **Seat-matrix extractor** — every JavaScript file under `seat-matrix/`. Keep seat-matrix capture workflows here.
 - **Diagnostics** — every JavaScript file under `diagnostics/`. Use this for API inspection, response-shape discovery, troubleshooting, and other diagnostic utilities.
 
-The launcher assigns these categories automatically from the top-level directory. New scripts placed in either folder appear in the corresponding category after the next successful Worker build and deployment. Do not create separate state-specific launcher categories.
+The launcher assigns these categories automatically from the top-level directory. New scripts placed in these folders appear in the corresponding category after the next successful Worker build and deployment. Do not create separate state-specific launcher categories.
 
 ## Conventions
 
@@ -39,6 +39,6 @@ A script is not considered operational until its instructions have been tested a
 
 ## Cloudflare Worker launcher
 
-The `worker/` project serves the Zxtract bookmarklet launcher and discovers JavaScript files from the repository. It preserves repository-relative script paths, groups them into **Extractor**, **Diagnostics**, or **General**, and generates its catalogue during Git-connected deployment.
+The `worker/` project serves the Zxtract bookmarklet launcher and discovers JavaScript files from the repository. It preserves repository-relative script paths, groups them into **Extractor**, **Seat Matrix**, **Diagnostics**, or **General**, and generates its catalogue during Git-connected deployment.
 
 See [worker/README.md](./worker/README.md) for Workers Builds configuration, endpoints, and bookmarklet setup.
