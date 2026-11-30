@@ -165,11 +165,11 @@
     }
   }
 
-  async function finalize(message) {
+  async function finalize(message, queueAlreadyDrained = false) {
     if (!state.file) return;
     state.active = false;
     try {
-      await state.queue;
+      if (!queueAlreadyDrained) await state.queue;
       const validation = {
         expected_records: EXPECTED_RECORDS,
         expected_count_matches: state.records === EXPECTED_RECORDS,
@@ -301,7 +301,7 @@
     if (!state.active) return;
     const next = getNextControl();
     if (!next || isDisabled(next)) {
-      await finalize("Pagination complete.");
+      await finalize("Pagination complete.", true);
       return;
     }
     state.waitingForPage = true;
