@@ -5,15 +5,18 @@ A version-controlled collection of modular browser-side scripts for extracting c
 ## Repository layout
 
 ```text
-allotments/       # Extractor scripts
+allotments/       # Allotment extractor scripts
   <state>/
+seat-matrix/      # Seat-matrix extractors
+  <source>/
 diagnostics/      # Diagnostic and inspection scripts
 worker/           # Cloudflare Worker launcher and static script delivery
 ```
 
 ## Script categories
 
-- **Extractor** — every JavaScript file under `allotments/`. Keep source- and dataset-specific extraction workflows here.
+- **Allotment extractor** — every JavaScript file under `allotments/`. Keep allotment/result extraction workflows here.
+- **Seat-matrix extractor** — every JavaScript file under `seat-matrix/`. Keep seat-matrix capture workflows here.
 - **Diagnostics** — every JavaScript file under `diagnostics/`. Use this for API inspection, response-shape discovery, troubleshooting, and other diagnostic utilities.
 
 The launcher assigns these categories automatically from the top-level directory. New scripts placed in either folder appear in the corresponding category after the next successful Worker build and deployment. Do not create separate state-specific launcher categories.
