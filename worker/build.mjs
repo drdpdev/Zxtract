@@ -48,6 +48,7 @@ for (const absolute of scriptFiles) {
     path: relativePath,
     title: titleFromSource(source, relativePath),
     category: segments[0] === "allotments" ? "Extractor" :
+      segments[0] === "seat-matrix" ? "Seat Matrix" :
       segments[0] === "diagnostics" ? "Diagnostics" : "General",
     version
   });
