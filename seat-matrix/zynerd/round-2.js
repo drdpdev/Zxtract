@@ -1,5 +1,5 @@
 /**
- * Zxtract — ZyNerd Round 2 MD Radio Diagnosis Seat Matrix
+ * Zxtract — ZyNerd Round 2 Seat Matrix
  * Version: 1.0.0
  *
  * Run on the ZyNerd seat-matrix page with Round 2 selected.
@@ -293,7 +293,7 @@
       "border:1px solid #374151;border-radius:12px;box-shadow:0 4px 24px #0008;font:13px/1.45 system-ui;";
 
     const heading = document.createElement("div");
-    heading.textContent = "Zxtract · ZyNerd R2 Radio Diagnosis";
+    heading.textContent = "Zxtract · ZyNerd R2 Seat Matrix";
     heading.style.cssText = "font-weight:700;margin-bottom:7px;";
     const status = document.createElement("div");
     status.textContent = "Ready. Choose a JSON file, then trigger the first table-page load.";
@@ -334,7 +334,7 @@
       let handle;
       try {
         handle = await window.showSaveFilePicker({
-          suggestedName: "ZyNerd-R2-Radio-Diagnosis-Seat-Matrix-2026.json",
+          suggestedName: "ZyNerd-R2-Seat-Matrix-2026.json",
           types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
         });
       } catch (error) {
