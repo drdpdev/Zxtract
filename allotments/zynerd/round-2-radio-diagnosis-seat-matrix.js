@@ -405,7 +405,7 @@
       let handle;
       try {
         handle = await window.showSaveFilePicker({
-          suggestedName: "ZyNerd-R2-MD-Radio-Diagnosis-Seat-Matrix-2026.json",
+          suggestedName: "ZyNerd-R2-Radio-Diagnosis-Seat-Matrix-2026.json",
           types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
         });
       } catch (error) {
@@ -428,7 +428,7 @@
 
       const metadata = {
         source: "ZyNerd Seat Matrix",
-        dataset: "MD Radio Diagnosis",
+        dataset: "Radio Diagnosis",
         round: 2,
         academic_year: 2026,
         extracted_at: new Date().toISOString(),
