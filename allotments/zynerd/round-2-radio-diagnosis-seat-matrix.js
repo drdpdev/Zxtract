@@ -190,6 +190,7 @@
         ? " Count matches 380."
         : " WARNING: expected 380 records; review the count before using this file."));
       if (state.closeButton) state.closeButton.style.display = "inline-block";
+      if (state.stopButton) state.stopButton.style.display = "none";
       if (state.startButton) state.startButton.style.display = "none";
       console.info("[Zxtract] Extraction complete.", validation);
     } catch (error) {
@@ -382,7 +383,7 @@
     const stop = document.createElement("button");
     stop.type = "button";
     stop.textContent = "Stop & finalize";
-    stop.style.cssText = "padding:8px 11px;border:1px solid #6b7280;border-radius:7px;background:#374151;color:white;font:600 13px system-ui;min-height:36px;";
+    stop.style.cssText = "display:none;padding:8px 11px;border:1px solid #6b7280;border-radius:7px;background:#374151;color:white;font:600 13px system-ui;min-height:36px;";
     const close = document.createElement("button");
     close.type = "button";
     close.textContent = "Close";
