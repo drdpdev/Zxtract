@@ -113,7 +113,7 @@
       const text = value.trim().toLowerCase();
       return /(^|[^a-z0-9])r\s*2([^a-z0-9]|$)/i.test(text) ||
         /round\s*(no\.?\s*)?2\b/i.test(text) ||
-        /phase\s*2\b/i.test(text) ||
+        /phase\s*2\b|2nd\s*round\b/i.test(text) ||
         /^(2|02)$/.test(text);
     });
     return { valid: matches, known: true, values };
@@ -150,22 +150,19 @@
     return "json:" + JSON.stringify(record);
   }
 
-  function append(text, recordChunk = false) {
-    state.queue = state.queue.then(async () => {
-      const current = await state.file.getFile();
-      const writer = await state.file.createWritable({ keepExistingData: true });
-      try {
-        await writer.seek(current.size);
-        if (recordChunk && state.hasRecords) await writer.write(",\n");
-        await writer.write(text);
-        await writer.close();
-        if (recordChunk) state.hasRecords = true;
-      } catch (error) {
-        try { await writer.abort(); } catch (_) {}
-        throw error;
-      }
-    });
-    return state.queue;
+  async function append(text, recordChunk = false) {
+    const current = await state.file.getFile();
+    const writer = await state.file.createWritable({ keepExistingData: true });
+    try {
+      await writer.seek(current.size);
+      if (recordChunk && state.hasRecords) await writer.write(",\n");
+      await writer.write(text);
+      await writer.close();
+      if (recordChunk) state.hasRecords = true;
+    } catch (error) {
+      try { await writer.abort(); } catch (_) {}
+      throw error;
+    }
   }
 
   async function finalize(message) {
@@ -252,10 +249,7 @@
 
     const pageSignature = records.map(stableRecordKey).sort().join("|");
     if (state.seenPages.has(pageSignature)) {
-      state.duplicates += records.length;
-      update("Repeated API page detected. Capture paused to prevent duplicate data.");
-      state.active = false;
-      removeHooks();
+      update("Ignoring a repeated API response for an already captured page.");
       return;
     }
     state.seenPages.add(pageSignature);
